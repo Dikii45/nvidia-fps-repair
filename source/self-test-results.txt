@@ -1,0 +1,17 @@
+﻿PASS: blocks r5apex_dx12
+PASS: blocks r5apex.exe
+PASS: blocks Stalker2-Win64-Shipping
+PASS: blocks Stalker2GDK-WinGDK-Shipping.exe
+PASS: blocks EAAntiCheat.GameService
+PASS: blocks EasyAntiCheat_EOS
+PASS: blocks vgc
+PASS: does not block NVIDIA / unrelated apps
+PASS: active game prevents every service mutation
+PASS: missing installation prevents mutations
+PASS: game opened during reset aborts workflow and invokes recovery
+PASS: stop timeout aborts and invokes recovery
+PASS: missing collector is not reported as success
+PASS: successful service workflow
+PASS: accepts expected overlay in current session
+PASS: rejects unrelated path, other session, and other process
+No Windows service or NVIDIA process was changed by this self-test.
