@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("NVIDIA FPS Repair")]
 [assembly: System.Reflection.AssemblyDescription("Local FrameView and NVIDIA Overlay recovery utility")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 namespace NvidiaFpsRepair {
     public static class ProcessPaths {
         [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError=true)]
@@ -272,6 +272,7 @@ namespace NvidiaFpsRepair {
         string lastId;
         public RepairWindow() {
             Text = "NVIDIA FPS — восстановление";
+            Icon = new Icon(typeof(RepairWindow), "app.ico");
             Font = new Font("Segoe UI", 10F);
             BackColor = Color.FromArgb(21,24,21); ForeColor = ink;
             ClientSize = new Size(650,465); MinimumSize = new Size(650,465);
@@ -324,7 +325,7 @@ namespace NvidiaFpsRepair {
             string id=lastId;
             try {
                 await Task.Run(() => {
-                    App.WriteLog(id,"Утилита 1.0. Начало операции.\nWindows: "+Environment.OSVersion);
+                    App.WriteLog(id,"Утилита 1.1. Начало операции.\nWindows: "+Environment.OSVersion);
                     var start=new ProcessStartInfo(Application.ExecutablePath,"--repair "+id) { UseShellExecute=true, Verb="runas", WindowStyle=ProcessWindowStyle.Hidden };
                     using(var helper=Process.Start(start)) { helper.WaitForExit(); }
                     if(!File.Exists(App.ResultPath(id))) throw new InvalidOperationException("Помощник не вернул результат. Проверьте журнал; для UAC используйте текущую учётную запись администратора.");
